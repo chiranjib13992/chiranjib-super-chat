@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back | Sign In</title>
+    
+    <!-- Load Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Load Font Awesome for Icons (Apple, Google, Twitter, Eye) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        /* BASE STYLES & LAYOUT */
+        :root {
+            --primary-text: #1f2937; /* Dark button/text color */
+            --secondary-text: #6b7280; /* Gray text color */
+            --accent-color: #ef4444; /* Red color for links/accents */
+            --border-color: #e5e7eb;
+            --card-radius: 3rem;
+            --button-radius: 0.75rem;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1rem;
+        }
+
+        /* CARD CONTAINER */
+        .login-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: var(--card-radius); 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow: hidden; 
+        }
+
+        /* HEADER PATTERN & LOGO */
+        .header-pattern {
+            /* Placeholder for the subtle red geometric pattern */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffeaea' fill-opacity='0.5'%3E%3Cpath d='M36 34L28 26h-4v8h4l8 8v-8h-4zM22 22L14 14h-4v8h4l8 8v-8h-4zM50 22l-8-8h-4v8h4l8 8v-8h-4zM38 10L30 2h-4v8h4l8 8v-8h-4zM22 50l-8-8h-4v8h4l8 8v-8h-4zM50 50l-8-8h-4v8h4l8 8v-8h-4zM38 58L30 50h-4v8h4l8 8v-8h-4zM22 6L14-2h-4v8h4l8 8v-8h-4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            height: 8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        .logo-container {
+            width: 64px;
+            height: 64px;
+            background-color: white;
+            border-radius: 50%;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: -32px; /* Pull logo down over the content area */
+            border: 4px solid white;
+            position: relative;
+            z-index: 10;
+        }
+        .logo-wave {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-wave i {
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        /* MAIN CONTENT SECTION */
+        .content-area {
+            padding: 3rem 2rem;
+            padding-top: 4rem; /* Adjusted padding to account for the logo overlap */
+        }
+        .content-area h2 {
+            font-size: 1.875rem; /* 3xl */
+            font-weight: 700;
+            color: var(--primary-text);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        .content-area p {
+            color: var(--secondary-text);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* SOCIAL BUTTONS */
+        .social-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .social-btn {
+            flex-grow: 1;
+            padding: 0.75rem;
+            border-radius: var(--button-radius);
+            border: 1px solid var(--border-color); 
+            background-color: white;
+            cursor: pointer;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            transition: background-color 0.15s;
+        }
+        .social-btn:hover {
+            background-color: #f9fafb;
+        }
+        .social-btn i {
+            font-size: 1.25rem;
+        }
+        .social-btn .fa-apple { color: var(--primary-text); }
+        .social-btn .fa-google { color: #db4437; /* Google Red */ }
+        .social-btn .fa-twitter { color: #1da1f2; /* Twitter Blue */ }
+
+        /* OR SEPARATOR */
+        .separator {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .separator-line {
+            flex-grow: 1;
+            border-top: 1px solid var(--border-color);
+        }
+        .separator span {
+            flex-shrink: 0;
+            margin: 0 1rem;
+            color: var(--secondary-text);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* FORM STYLES */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary-text);
+            margin-bottom: 0.25rem;
+        }
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: var(--button-radius);
+            border: 1px solid var(--border-color);
+            box-shadow: inset 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+            font-size: 1rem;
+            color: var(--primary-text);
+            box-sizing: border-box;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 1px var(--accent-color);
+        }
+
+        /* PASSWORD FIELD WITH ICON */
+        .password-container {
+            position: relative;
+        }
+        .password-container button {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--secondary-text);
+            cursor: pointer;
+            padding: 0;
+            font-size: 1rem;
+        }
+        
+        /* CHECKBOX & FORGOT PASSWORD */
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+        .remember-me input {
+            height: 16px;
+            width: 16px;
+            margin-right: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            accent-color: var(--accent-color); /* Changes color of checkbox */
+            cursor: pointer;
+        }
+        .remember-me label, .forgot-link {
+            font-size: 0.875rem;
+            color: var(--secondary-text);
+        }
+        .forgot-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* SIGN IN BUTTON */
+        .sign-in-btn {
+            width: 100%;
+            padding: 0.875rem;
+            border-radius: var(--button-radius);
+            background-color: var(--primary-text);
+            color: white;
+            font-size: 1.125rem; /* Large text */
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.15s;
+        }
+        .sign-in-btn:hover {
+            background-color: #374151;
+        }
+        
+        /* SIGN UP LINK */
+        .signup-link-container {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--secondary-text);
+        }
+        .signup-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .signup-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="header-pattern">
+            <div class="logo-container">
+                <div class="logo-wave">
+                    <!-- Placeholder Icon (Wave) -->
+                    <i class="fa-solid fa-water"></i> 
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <h2>Welcome back</h2>
+            <p>Please enter your details to sign in.</p>
+            
+            <!-- Social Login Buttons -->
+            <div class="social-buttons">
+                <button class="social-btn" aria-label="Sign in with Apple">
+                    <i class="fa-brands fa-apple"></i>
+                </button>
+                <button class="social-btn" aria-label="Sign in with Google">
+                    <i class="fa-brands fa-google"></i>
+                </button>
+                <button class="social-btn" aria-label="Sign in with Twitter">
+                    <i class="fa-brands fa-twitter"></i>
+                </button>
+            </div>
+
+            <!-- OR Separator -->
+            <div class="separator">
+                <div class="separator-line"></div>
+                <span>OR</span>
+                <div class="separator-line"></div>
+            </div>
+
+            <form action="/login" method="POST">
+                <!-- E-Mail Address -->
+                <div class="form-group">
+                    <label for="email">E-Mail Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email..." required class="input-field">
+                </div>
+                
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-container">
+                        <input type="password" id="password" name="password" placeholder="•••••••••" required class="input-field">
+                        <!-- Eye Icon for show/hide password -->
+                        <button type="button" aria-label="Toggle password visibility" onclick="togglePasswordVisibility()">
+                            <i id="password-icon" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="options-row">
+                    <div class="remember-me">
+                        <input id="remember-me" name="remember-me" type="checkbox">
+                        <label for="remember-me">Remember me</label>
+                    </div>
+                    <a href="/forgot-password" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <!-- Sign In Button -->
+                <button type="submit" class="sign-in-btn">Sign in</button>
+            </form>
+
+            <!-- Sign Up Link -->
+            <p class="signup-link-container">
+                Don't have an account yet? 
+                <a href="/signup" class="signup-link">Sign Up</a>
+            </p>
+        </div>
+    </div>
+    
+    <!-- Simple JavaScript for Password Toggle -->
+    <script>
+        function togglePasswordVisibility() {
+            const passwordField = document.getElementById('password');
+            const icon = document.getElementById('password-icon');
+
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+    </script>
+
+</body>
+</html>

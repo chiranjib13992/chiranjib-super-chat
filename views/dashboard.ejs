@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= title %></title>
+<!-- Load Tailwind CSS via CDN for quick, modern styling -->
+<script src="https://www.google.com/search?q=https://cdn.tailwindcss.com"></script>
+<link href="https://www.google.com/search?q=https://fonts.googleapis.com/css2%3Ffamily%3DInter:wght%40400%3B600%3B700%3B800%26display%3Dswap" rel="stylesheet">
+<style>
+body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+.metric-card { transition: all 0.2s; }
+.metric-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+</style>
+</head>
+<body class="min-h-screen">
+<div class="flex flex-col md:flex-row">
+<!-- Sidebar (Hidden on small screens) -->
+<aside class="bg-gray-800 text-white w-64 space-y-6 py-7 px-2 absolute inset-y-0 left-0 transform -translate-x-full md:relative md:translate-x-0 transition duration-200 ease-in-out">
+<a href="#" class="text-white flex items-center space-x-2 px-4">
+<span class="text-2xl font-extrabold tracking-wider"><%= title.split(' ')[0] %></span>
+</a>
+
+        <nav>
+            <a href="#" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700 hover:text-white bg-gray-700 text-white font-medium">
+                🏠 Dashboard
+            </a>
+            <a href="#" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700 hover:text-white">
+                📊 Reports
+            </a>
+            <a href="#" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700 hover:text-white">
+                ⚙️ Settings
+            </a>
+            <a href="#" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700 hover:text-white">
+                👤 Profile
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 md:p-8">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-6 border-b pb-4">
+            <h1 class="text-3xl font-bold text-gray-800">Welcome Back, <%= user.name %>!</h1>
+            <div class="flex items-center space-x-3">
+                <span class="text-gray-600"><%= user.role %></span>
+                <button class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-150">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- 1. Metrics Grid -->
+        <section class="mb-8">
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">Key Metrics</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <% metrics.forEach(function(metric) { %>
+                    <div class="metric-card bg-white p-6 rounded-xl shadow-lg border-l-4 border-<%= metric.color %>-500">
+                        <div class="flex items-center justify-between">
+                            <p class="text-sm font-medium text-gray-500"><%= metric.title %></p>
+                            <span class="text-2xl"><%= metric.icon %></span>
+                        </div>
+                        <p class="text-4xl font-extrabold text-gray-900 mt-1"><%= metric.value %></p>
+                        <div class="text-sm mt-2">
+                            <span class="text-<%= metric.trend.startsWith('+') ? 'green' : 'red' %>-600 font-semibold">
+                                <%= metric.trend %>
+                            </span>
+                            <span class="text-gray-500"> vs last month</span>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </section>
+
+        <!-- 2. Recent Activity Section -->
+        <section>
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">Recent Activity</h2>
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <ul class="divide-y divide-gray-200">
+                    <% recentActivity.forEach(function(activity, index) { %>
+                        <li class="p-4 hover:bg-gray-50 transition duration-150">
+                            <div class="flex justify-between items-center">
+                                <p class="text-gray-800">
+                                    <span class="font-semibold"><%= activity.user %></span>
+                                    <span class="text-gray-600 ml-2"><%= activity.action %></span>
+                                </p>
+                                <span class="text-sm text-gray-500"><%= activity.time %></span>
+                            </div>
+                        </li>
+                    <% }); %>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+
+</body>
+</html>
