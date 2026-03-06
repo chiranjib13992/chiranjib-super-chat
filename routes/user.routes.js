@@ -8,7 +8,7 @@ const { generateJwt } = require('../config/jwtConfig');
 
 
 router.post('/signup', async (req, res) => {
-    const { name, email, password, username, phone } = req.body;
+    const { name, email, password, phone } = req.body;
 
     try {
         const existingUser = await User.findOne({ email });
@@ -17,7 +17,7 @@ router.post('/signup', async (req, res) => {
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
-        const newUser = new User({ name, email, password: hashedPassword, username, phone });
+        const newUser = new User({ name, email, password: hashedPassword, phone });
         await newUser.save();
 
         res.status(201).json({ message: 'User created successfully' });

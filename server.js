@@ -14,8 +14,17 @@ const userRoutes = require('./routes/user.routes');
 const viewRoutes = require('./routes/views.routes');
 // const passwordRoutes = require('./routes/passwordKeeper');
 
+const corsOptions = {
+    origin: "http://localhost:3000", // no trailing slash
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true // if you plan to send cookies or auth headers
+};
+
+app.use(cors(corsOptions));
+
+
 app.use(bodyParser.json());
-app.use(cors());
 
 app.use(express.json({
     limit: '400kb'
